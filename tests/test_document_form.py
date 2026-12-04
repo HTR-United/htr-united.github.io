@@ -37,7 +37,7 @@ def test_happy_path_validates_against_schema(form_page):
     output = generate_and_get_output(form_page)
     assert output.strip() != ""
     doc = validate_yaml(output)
-    assert doc["schema"] == "https://htr-united.github.io/schema/2023-06-27/schema.json"
+    assert doc["schema"] == "https://htr-united.github.io/schema/2026-11-30/schema.json"
     assert doc["format"] == "Alto-XML"
     assert doc["script"] == [{"iso": "Latn"}]
     assert doc["hands"]["count"] == "1-per-file"

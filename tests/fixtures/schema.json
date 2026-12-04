@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://htr-united.github.io/schema/2023-06-27/schema.json",
+  "$id": "https://htr-united.github.io/schema/2026-11-30/schema.json",
   "title": "GroundTruthRepository",
   "description": "A description of a ground truth repository for HTR",
   "type": "object",
@@ -9,7 +9,7 @@
         "description": "Schema version used",
         "type": "string",
         "enum": [
-            "https://htr-united.github.io/schema/2023-06-27/schema.json"
+            "https://htr-united.github.io/schema/2026-11-30/schema.json"
         ]
     },
     "title": {
@@ -31,7 +31,7 @@
       "format": "uri"
     },
     "project-name": {
-      "description": "Name of the project (If different from the dataset name)",
+      "description": "Name of the project (If different from the name of the dataset)",
       "type": "string"
     },
     "project-website": {
@@ -65,7 +65,7 @@
                     ]
                 },
                 "qualify":{
-                    "description": "Free text to qualify the script if the ISO value is not enough",
+                    "description": "Free text to qualify the script if the ISO value is not sufficient",
                     "type": "string"
                 }
             },
@@ -105,7 +105,7 @@
     "format": {
         "description": "Format of the ground truth",
         "type": "string",
-        "enum": ["Alto-XML", "Page-XML", "Image-Text-Pairs"]
+        "enum": ["Alto-XML", "Page-XML", "Image-Text-Pairs", "Binary (Parquet, Arrow, ...)"]
     },
     "hands": {
         "description": "Details about the number of fonts or hands in the dataset",
@@ -151,11 +151,11 @@
             "type": "object",
             "properties": {
                 "name": {
-                    "description": "Name of the contributor, full-name for institutions",
+                    "description": "Contributor's name; full-name for institutions",
                     "type": "string"
                 },
                 "surname": {
-                    "description": "For people, surname of the contributor",
+                    "description": "For people only, contributor's last name",
                     "type": "string"
                 },
                 "orcid": {
@@ -212,7 +212,12 @@
       "type": "string"
     },
   "automatically-aligned": {
-    "description": "This flag informs us that the dataset was aligned automatically, and that it was not corrected manualy (or not completely).",
+    "description": "This flag indicates that the dataset was aligned automatically and was not corrected manually, or was only partially corrected.",
+    "type": "boolean",
+    "default": false
+  },
+  "synthetic-data": {
+    "description": "This flag indicates that the dataset contains data artificially generated rather than real-world document images.",
     "type": "boolean",
     "default": false
   },

@@ -221,7 +221,7 @@ export function generateHtrUnitedYml(state) {
     }).join('\n')
 
   return [
-    'schema-location: https://htr-united.github.io/schema/2023-06-27/schema.json',
+    'schema-location: https://htr-united.github.io/schema/2026-11-30/schema.json',
     `title: "${title || ''}"`,
     `url: "${doi || ''}"`,
     'authors:',

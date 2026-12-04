@@ -254,6 +254,11 @@
             {{ $t('form.fields.autoAligned') }}
           </label>
           <p class="form-help" style="margin-bottom:12px">{{ $t('form.fields.autoAlignedInfo') }}</p>
+          <label class="checkbox-item" style="margin-bottom:8px">
+            <input type="checkbox" v-model="form.synthetic" data-testid="synthetic-data">
+            {{ $t('form.fields.synthetic') }}
+          </label>
+          <p class="form-help" style="margin-bottom:12px">{{ $t('form.fields.syntheticInfo') }}</p>
           <label class="checkbox-item">
             <input type="checkbox" v-model="form.transliteration">
             {{ $t('form.fields.transliteration') }}
@@ -362,6 +367,7 @@ const form = reactive({
   guidelines:   '',
   metrics:      [{ type: 'lines', count: null }],
   autoAligned:     false,
+  synthetic:       false,
   transliteration: false,
   sources:         [],
   characters:      null,  // populated by LocalAnalyzer: { mode, members }
@@ -407,6 +413,7 @@ const formats = [
   { value: 'Alto-XML',         label: 'ALTO XML' },
   { value: 'Page-XML',         label: 'PAGE XML' },
   { value: 'Image-Text-Pairs', label: t('form.fields.linepair') },
+  { value: 'Binary (Parquet, Arrow, ...)', label: t('form.fields.binary') },
 ]
 const commonSoftware = ['eScriptorium + Kraken', 'Transkribus', 'Kraken', 'Tesseract', 'OCRopy']
 
@@ -553,7 +560,7 @@ function generate() {
   const { authors, institutions } = buildAuthorsAndInstitutions()
 
   const doc = {
-    schema: 'https://htr-united.github.io/schema/2023-06-27/schema.json',
+    schema: 'https://htr-united.github.io/schema/2026-11-30/schema.json',
     title: form.title,
     url:   form.url,
     authors,
@@ -575,6 +582,7 @@ function generate() {
       .filter(m => m.count !== null && m.count !== '')
       .map(m => ({ metric: m.type, count: Number(m.count) })),
     'automatically-aligned': form.autoAligned,
+    'synthetic-data': form.synthetic,
     ...(() => {
       const hasMembers = form.characters?.members?.length > 0
       if (!hasMembers && !form.transliteration) return {}
